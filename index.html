@@ -52,7 +52,18 @@
 
         function renderMessage(msg) {
             const div = document.createElement('div');
-            div.innerHTML = `<b>${msg.sender}</b>: ${msg.translatedText}`;
+
+            let displayText;
+
+            if (msg.sender === 'CLIENT') {
+                // Tin nhắn do chính client gửi → giữ nguyên
+                displayText = msg.originalText;
+            } else {
+                // Tin nhắn từ staff → đã được dịch sang clientLang
+                displayText = msg.translatedText;
+            }
+
+            div.innerHTML = `<b>${msg.sender}</b>: ${displayText}`;
             chat.appendChild(div);
         }
     </script>
