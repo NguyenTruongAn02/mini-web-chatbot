@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
     <meta charset="UTF-8" />
@@ -16,10 +16,11 @@
 
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 
-    <script>
-        const socket = io('http://localhost:3000');
 
-        const SESSION_CODE = 'ROOM_1203';
+    <script>
+        const socket = io('http://localhost:8080');
+
+        const SESSION_CODE = 'ROOM_12031';
         const CLIENT_ID =
             localStorage.getItem('client_id') ||
             (() => {
@@ -67,6 +68,7 @@
             chat.appendChild(div);
         }
     </script>
+    <script src="https://chatbot-sevendayshotel.vercel.app/widget.iife.js"></script>
 </body>
 
 </html>
